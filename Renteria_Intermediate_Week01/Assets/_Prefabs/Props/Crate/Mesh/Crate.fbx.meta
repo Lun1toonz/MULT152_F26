@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: 75b3ab8a61d29bb42a8c312c65d6ffae
+guid: a56963da3d2ffd34ab5e8b305c61a70b
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Crate
+    second: {fileID: 2100000, guid: 059a3b0a78da11e4eaa53fa481d3b8a6, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0

@@ -1,9 +1,14 @@
 fileFormatVersion: 2
-guid: e7c3d47372bc45e47af780acbc41c9ae
+guid: 85f7ec11112f31d4aa06f38e642fb16f
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Door
+    second: {fileID: 2100000, guid: 193f9bbd0ae63f8448e71ece614e1761, type: 2}
   materials:
     materialImportMode: 2
     materialName: 0
