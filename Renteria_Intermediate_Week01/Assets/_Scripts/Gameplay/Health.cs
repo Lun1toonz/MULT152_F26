@@ -21,6 +21,6 @@ public class Health : MonoBehaviour
    void Death()
    {
       Destroy(gameObject);
-      Debug.Log(gameObject.name + " died");
+      Debug.Log(gameObject.name + " defeated");
    }
 }
