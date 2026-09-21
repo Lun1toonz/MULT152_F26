@@ -6,7 +6,8 @@ public class PickUp : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            Debug.Log("Pickup Collected");
+            Debug.Log("Object Collected");
+            Debug.Log("My First Debug Log");
             Destroy(gameObject);
         }
     }
