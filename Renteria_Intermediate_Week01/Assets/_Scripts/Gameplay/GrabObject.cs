@@ -2,6 +2,14 @@ using UnityEngine;
 
 public class GrabObject : MonoBehaviour
 {
+
+    [Header("Item Information")]
+
+    public string itemName = "New Item";
+
+    [Header("Object Weight")]
+    public float objectWeight = 10f;
+
     public bool playerInRange = false;
 
     private void OnTriggerEnter(Collider other)
