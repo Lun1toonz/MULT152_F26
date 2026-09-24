@@ -7,7 +7,7 @@ public class PlayerGrab : MonoBehaviour
 public InputActionReference grabAction;
 
    public Transform holdPoint;
-
+[HideInInspector]
    private GameObject heldObject;
 
 [HideInInspector]
@@ -16,6 +16,11 @@ public InputActionReference grabAction;
 [HideInInspector]
 
    public float carriedWeight = 0f;
+
+   public GameObject HeldObject
+    {
+        get {return heldObject;}
+    }
 
    void Update()
     {
@@ -58,19 +63,46 @@ public InputActionReference grabAction;
             }
            
         }
+        }
+        void DropObject()
 
+        {
+            Rigidbody rb = heldObject.GetComponent<Rigidbody>();
 
-Debug.Log("Press E to pick up the object");
-}
-}
-private void OnTriggerExit(Collider other)
-{
-    if (other.CompareTag("Player")
+            heldObject.transform.SetParent(null);
+            if (rb != null)
+            {
+                rb.isKinematic = false;
+            }
+            heldobject = null;
+            carriedItemName = "Nothing";
+            carriedWeight = 0f;
+        }
 
-
+public void ReleaseHeldObject()
     {
-        playerInRange = false;
-        Debug.Log("Player Dropped Object")
+        if (heldObject == null) return;
+
+        heldObject.transform.SetParent(null);
+
+        carriedItemName = "Nothing";
+        carriedWeight = 0f;
+
+        heldObject = null;
     }
-    )
+    }
 }
+//Debug.Log("Press E to pick up the object");
+
+//}
+//private void OnTriggerExit(Collider other)
+//{
+    //if (other.CompareTag("Player")
+
+
+   // {
+   //     playerInRange = false;
+  //      Debug.Log("Player Dropped Object")
+  //  }
+ //   )
+//}//

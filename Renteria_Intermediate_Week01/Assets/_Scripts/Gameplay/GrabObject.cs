@@ -10,6 +10,9 @@ public class GrabObject : MonoBehaviour
     [Header("Object Weight")]
     public float objectWeight = 10f;
 
+    [Header("Attack Settings")]
+    public bool canBeThrown = false;
+
     public bool playerInRange = false;
 
     private void OnTriggerEnter(Collider other)
