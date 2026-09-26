@@ -1,21 +1,19 @@
-using System.Diagnostics;
 using UnityEngine;
-
+using UnityEngine.InputSystem;
 public class PlayerGrab : MonoBehaviour
 {
 
 public InputActionReference grabAction;
-
-   public Transform holdPoint;
-[HideInInspector]
-   private GameObject heldObject;
+public Transform holdPoint;
 
 [HideInInspector]
-   public string carriedItemName = "Nothing";
+ private GameObject heldObject;
 
 [HideInInspector]
+public string carriedItemName = "Nothing";
 
-   public float carriedWeight = 0f;
+[HideInInspector]
+ public float carriedWeight = 0f;
 
    public GameObject HeldObject
     {
@@ -43,7 +41,6 @@ public InputActionReference grabAction;
 
         foreach (Collider col in nearbyObjects)
         {
-
             GrabObject grabObject = col.GetComponent<GrabObject>();
 
              if (grabObject != null && grabObject.playerInRange)
@@ -53,7 +50,7 @@ public InputActionReference grabAction;
 
             GrabObject grabData = col.GetComponent<GrabObject>();
             carriedItemName = grabData.itemName;
-            carriedWeight = grabData.itemWeight;
+           //arriedWeight = grabData.itemWeight;
 
             Rigidbody rb = heldObject.GetComponent<Rigidbody>();
 
@@ -61,8 +58,15 @@ public InputActionReference grabAction;
             {
                 rb.isKinematic = true;
             }
+
+             heldObject.transform.SetParent(holdPoint);
+                heldObject.transform.localPosition = Vector3.zero;
+                heldObject.transform.localRotation = Quaternion.identity;
+
+                break;
+                 }
            
-        }
+             }   
         }
         void DropObject()
 
@@ -74,11 +78,11 @@ public InputActionReference grabAction;
             {
                 rb.isKinematic = false;
             }
-            heldobject = null;
+            heldObject = null;
             carriedItemName = "Nothing";
             carriedWeight = 0f;
         }
-
+    
 public void ReleaseHeldObject()
     {
         if (heldObject == null) return;
@@ -90,19 +94,5 @@ public void ReleaseHeldObject()
 
         heldObject = null;
     }
-    }
-}
-//Debug.Log("Press E to pick up the object");
+ }
 
-//}
-//private void OnTriggerExit(Collider other)
-//{
-    //if (other.CompareTag("Player")
-
-
-   // {
-   //     playerInRange = false;
-  //      Debug.Log("Player Dropped Object")
-  //  }
- //   )
-//}//
