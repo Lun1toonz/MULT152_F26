@@ -6,9 +6,16 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public InputActionReference moveAction;
 
+    private Vector2 moveInput;
+
+    public void OnMove(InputAction.CallbackContext context)
+    {
+        moveInput = context.ReadValue<Vector2>();
+    }
+
     void Update()
     {
-        Vector2 move = moveAction.action.ReadValue<Vector2>();
+        Vector2 move = moveInput;
 
         float horizontal = move.x;
         float vertical = move.y;

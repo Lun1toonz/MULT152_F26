@@ -424,6 +424,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrabObject
   itemName: Rocko
   objectWeight: 10
+  canBeThrown: 0
   playerInRange: 0
 --- !u!135 &366214826
 SphereCollider:
@@ -512,7 +513,7 @@ Transform:
   m_GameObject: {fileID: 366214824}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1992.1052, y: -0.00001, z: 2589.685}
+  m_LocalPosition: {x: 2.24, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -595,6 +596,146 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7309030487690696316, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
   m_PrefabInstance: {fileID: 1124073471}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &434764346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434764333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d4267ef17ddc7849877654396747fb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
+  jumpForce: 8
+  jumpAction: {fileID: -7316883800264179315, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  groundCheck: {fileID: 161782976}
+  groundDistance: 0.25
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  playerGrab: {fileID: 434764348}
+--- !u!114 &434764347
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434764333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c5ffd385ae944249ab210dce0833244, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerThrow
+  throwAction: {fileID: 445260954502479654, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  playerGrab: {fileID: 434764348}
+  throwForce: 20
+--- !u!114 &434764348
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434764333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 210f878f21a065243acbb16368e20a98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrab
+  grabAction: {fileID: 5258833767514870054, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  holdPoint: {fileID: 1365358722}
+  carriedItemName: Nothing
+  carriedWeight: 0
+--- !u!114 &434764349 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7455257406612966105, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+  m_PrefabInstance: {fileID: 1124073471}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434764333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b722a24142f039b49a8b92a6fc780c47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+--- !u!114 &434764353
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434764333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62899f850307741f2a39c98a8b639597, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.InputSystem::UnityEngine.InputSystem.PlayerInput
+  m_Actions: {fileID: -944628639613478452, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  m_NotificationBehavior: 2
+  m_UIInputModule: {fileID: 0}
+  m_DeviceLostEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_DeviceRegainedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ControlsChangedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  m_ActionEvents:
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: fc3694c6-312a-4146-8dcc-7a5d2caba1a4
+    m_ActionName: 'Player/Click[/Mouse/rightButton]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 434764349}
+        m_TargetAssemblyTypeName: PlayerMovement, Assembly-CSharp
+        m_MethodName: OnMove
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: a3d45229-e64b-4fd7-a9b9-6a5ad35b042d
+    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/s,/Keyboard/a,/Keyboard/d]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 988611a1-2721-416d-a8b7-b95363875bc1
+    m_ActionName: 'Player/Grab[/Keyboard/e]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 5b8ae429-0afe-4ac1-9645-fe491e966cba
+    m_ActionName: 'Player/Throw[/Mouse/leftButton]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 14a88d03-c90e-4719-bc88-c12ff7703950
+    m_ActionName: 'Player/CycleTarget[/Keyboard/tab]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 0}
+        m_TargetAssemblyTypeName: 
+        m_MethodName: 
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 67956c1b-2960-41be-b8bf-719de225015c
+    m_ActionName: 'Player/Jump[/Keyboard/space]'
+  m_NeverAutoSwitchControlSchemes: 0
+  m_DefaultControlScheme: 
+  m_DefaultActionMap: Player
+  m_SplitScreenIndex: -1
+  m_Camera: {fileID: 0}
 --- !u!1 &609574496
 GameObject:
   m_ObjectHideFlags: 0
@@ -739,6 +880,18 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 434764340}
+    - targetCorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 434764348}
+    - targetCorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 434764346}
+    - targetCorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 434764347}
+    - targetCorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 434764353}
   m_SourcePrefab: {fileID: 100100000, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
 --- !u!1 &1164175395
 GameObject:
@@ -769,6 +922,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96453ef46951ad843a392486fffb1c97, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CarryUI
+  playerGrab: {fileID: 434764348}
+  carriedInfoText: {fileID: 1228226104}
+  playerJump: {fileID: 434764346}
 --- !u!4 &1164175397
 Transform:
   m_ObjectHideFlags: 0
@@ -869,7 +1025,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 44.2
+  m_fontSize: 80
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -922,6 +1078,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1228226102}
   m_CullTransparentMesh: 1
+--- !u!4 &1365358722 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8377122091576231526, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+  m_PrefabInstance: {fileID: 1124073471}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1398559751
 GameObject:
   m_ObjectHideFlags: 0
@@ -956,6 +1117,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GrabObject
   itemName: Barrel
   objectWeight: 50
+  canBeThrown: 0
   playerInRange: 0
 --- !u!136 &1398559753
 CapsuleCollider:
@@ -1064,7 +1226,7 @@ GameObject:
   - component: {fileID: 1430521963}
   - component: {fileID: 1430521962}
   - component: {fileID: 1430521961}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1420,7 +1582,7 @@ Transform:
   m_GameObject: {fileID: 1982249149}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.42, y: 1, z: -13.29}
+  m_LocalPosition: {x: 0.96, y: 1, z: -21.34}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -48,9 +48,10 @@ public string carriedItemName = "Nothing";
 
             heldObject = col.gameObject;
 
-            GrabObject grabData = col.GetComponent<GrabObject>();
+            GrabObject grabData = heldObject.GetComponent<GrabObject>();
+            
             carriedItemName = grabData.itemName;
-           //arriedWeight = grabData.itemWeight;
+            carriedWeight = grabData.objectWeight;
 
             Rigidbody rb = heldObject.GetComponent<Rigidbody>();
 

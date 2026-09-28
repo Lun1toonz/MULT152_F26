@@ -10,7 +10,7 @@ public class CarryUI : MonoBehaviour
 
    void Update()
     {
-        carryInfoText.text = "Carrying: " +playerGrab.carriedItemName + 
-        " \nWeight: " +playerGrab.carriedWeight + "\nJump Force: " +playerJump.JumpForce.ToString("F1");
+        carriedInfoText.text = "Carrying: " +playerGrab.carriedItemName + 
+        " \nWeight: " +playerGrab.carriedWeight + "\nJump Force: " +playerJump.CurrentJumpForce.ToString("F1");
     }
 }

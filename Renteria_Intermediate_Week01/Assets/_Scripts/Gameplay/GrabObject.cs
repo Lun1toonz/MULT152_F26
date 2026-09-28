@@ -13,7 +13,8 @@ public class GrabObject : MonoBehaviour
     [Header("Attack Settings")]
     public bool canBeThrown = false;
 
-    public bool playerInRange = false;
+  [HideInInspector]
+public bool playerInRange = false;
 
     private void OnTriggerEnter(Collider other)
     {

@@ -11,7 +11,7 @@ public class PlayerJump : MonoBehaviour
 
   [Header("Ground Check")]
   public Transform groundCheck;
-  public float groundCheckRadius = 0.25f;
+  public float groundDistance = 0.25f;
   public LayerMask groundLayer;
 
   [Header("Weight Settings")]
@@ -24,17 +24,20 @@ public class PlayerJump : MonoBehaviour
   public float CurrentJumpForce { get; private set; }
 
   void Start()
-  {
-      rb = GetComponent<Rigidbody>();
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
-      CurrentJumpForce = jumpForce;
+    void Update()
+{
+    CurrentJumpForce = jumpForce;
 
-      if (playerGrab.carriedWeight > 0)
-        {
-            CurrentJumpForce -= jumpForce - playerGrab.carriedWeight *0.1f;
-        }
+    if (playerGrab.carriedWeight > 0)
+    {
+        CurrentJumpForce -= playerGrab.carriedWeight * 0.1f;
+    }
 
-        CurrentJumpForce = Mathf.Max(CurrentJumpForce, 2f);
+    CurrentJumpForce = Mathf.Max(CurrentJumpForce, 2f);
 
         isGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundLayer);
 
