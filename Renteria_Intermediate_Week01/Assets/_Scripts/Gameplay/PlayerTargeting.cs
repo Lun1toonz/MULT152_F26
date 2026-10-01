@@ -1,41 +1,46 @@
 using UnityEngine;
-using UnityEngine.Assemblies;
 using UnityEngine.InputSystem;
+using System.Collections.Generic;
 
 public class PlayerTargeting : MonoBehaviour
 {
-    public class PlayerTargeting : MonoBehaviour
+    public InputActionReference cycleTargetAction;
+
+    private List<EnemyTarget> enemies = new List<EnemyTarget>();
+
+    private int currentIndex = -1;
+
+    private EnemyTarget previousTarget;
+
+    public EnemyTarget CurrentTarget
     {
-        public InputActionReference cycleTargetAction;
-
-        private List<EnemyTarget> enemies = new List<EnemyTarget>();
-
-        private int currentTargetIndex = -1;
-
-        public EnemyTarget CurrentTarget
+        get
         {
-            get
+            if (currentIndex < 0 || currentIndex >= enemies.Count)
             {
-                if (currentTargetIndex >= 0 && currentTargetIndex < enemies.Count)
-                {
-                    return enemies[currentTargetIndex];
-                }
                 return null;
             }
-            
-            return enemies[currentTargetIndex];
+
+            return enemies[currentIndex];
         }
     }
 
     void Start()
     {
         RefreshTargets();
+
+        Debug.Log("Enemies Found: " + enemies.Count);
     }
 
     void Update()
     {
+        if (Keyboard.current.tabKey.wasPressedThisFrame)
+        {
+            Debug.Log("Tab Pressed");
+        }
         if (cycleTargetAction.action.triggered)
         {
+            Debug.Log("Cycle Target Action");
             CycleTarget();
         }
     }
@@ -44,25 +49,50 @@ public class PlayerTargeting : MonoBehaviour
     {
         enemies.Clear();
 
-        EnemyTarget[] foundTargets = FindObjectsByType<EnemyTarget>(FindOnjectsInactive.Include);
+        EnemyTarget[] foundTargets = FindObjectsByType<EnemyTarget>(FindObjectsInactive.Include);
 
         enemies.AddRange(foundTargets);
-
     }
 
     public void CycleTarget()
+
     {
-        if (EventModifiers.Count == 0)
+
+        if (enemies.Count == 0)
         {
             return;
         }
+        //Rest Previous Color
+        if  (previousTarget != null)
+        {
+            Renderer oldR = previousTarget.GetComponent<Renderer>();
+
+            if (oldR != null)
+            {
+               oldR.material.SetColor("_BaseColor", Color.white); 
+            }
+            /*{
+                r.material.SetColor("_BaseColor", Color.white);
+            }
+        */
+        }
 
         currentIndex++;
-        if (currentIndex >= EventModifiers.Count)
+
+        if (currentIndex >= enemies.Count)
         {
             currentIndex = 0;
         }
 
-        Debug.Log ("Target ")
+        previousTarget = CurrentTarget;
+
+        Debug.Log("Target Selected: " + CurrentTarget.name);
+
+        Renderer r = CurrentTarget.GetComponent<Renderer>();
+
+        if (r != null)
+        {
+            r.material.SetColor("_BaseColor", Color.red);
+        }
     }
 }

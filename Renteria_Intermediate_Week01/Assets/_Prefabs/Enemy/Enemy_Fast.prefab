@@ -64,6 +64,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5134977757392566676, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7103466844089589526, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
       propertyPath: maxHealth
       value: 60

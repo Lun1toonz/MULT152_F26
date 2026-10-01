@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 5134977757392566676}
   - component: {fileID: 7103466844089589526}
   - component: {fileID: 4934723688165583627}
+  - component: {fileID: -8000493873837575968}
   m_Layer: 0
   m_Name: Enemy_Base
   m_TagString: Enemy
@@ -124,7 +125,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3578228604226649938}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 66726597f9887264394af668d3ed2d9e, type: 3}
   m_Name: 
@@ -158,3 +159,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   health: 50
+--- !u!114 &-8000493873837575968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3578228604226649938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5740a4a2cc0716a4f81f4c3645b24a6e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget

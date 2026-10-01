@@ -11,9 +11,9 @@ GameObject:
   - component: {fileID: 1195924658050404205}
   - component: {fileID: 5583041053778840570}
   - component: {fileID: 5665095243506502210}
-  - component: {fileID: 9009411595312410269}
+  - component: {fileID: 6585553158268876476}
   - component: {fileID: 1370473561618947273}
-  - component: {fileID: 4835726784015916979}
+  - component: {fileID: 7822975714539150744}
   m_Layer: 0
   m_Name: Enemy
   m_TagString: Enemy
@@ -93,8 +93,8 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!65 &9009411595312410269
-BoxCollider:
+--- !u!136 &6585553158268876476
+CapsuleCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -111,8 +111,10 @@ BoxCollider:
   m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
+  serializedVersion: 2
+  m_Radius: 0.5
+  m_Height: 1
+  m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1370473561618947273
 MonoBehaviour:
@@ -127,17 +129,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
   health: 50
---- !u!114 &4835726784015916979
+--- !u!114 &7822975714539150744
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5818398390512463537}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c05aa226eb2fee341b39cfa3792e58e7, type: 3}
+  m_Script: {fileID: 11500000, guid: 5740a4a2cc0716a4f81f4c3645b24a6e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHealth: 100
-  currentHealth: 0
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget

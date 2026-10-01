@@ -9,9 +9,11 @@ public class RockProjectile : MonoBehaviour
         if (other.gameObject.CompareTag("Enemy"))
         {
             EnemyHealth enemy = other.gameObject.GetComponent<EnemyHealth>();
+
             if (enemy != null)
             {
                 enemy.TakeDamage(damage);
+                Debug.Log(other.gameObject.name + " took damage, Health: " + enemy.health);
             }
         }
     }
