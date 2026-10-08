@@ -1,16 +1,18 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 public class FPCameraLook : MonoBehaviour
 {
-    [Header("References")]
+    [Header("Reference")]
     public Transform playerBody;
     public InputActionReference lookAction;
-    [Header("Camera Settings")]
+
+    [Header("Camera Setting")]
     public float lookSensitivity = 100f;
     public float minPitch = -80f;
     public float maxPitch = 80f;
     private float pitch = 0f;
-    
+
     void Update()
     {
         Vector2 lookInput = lookAction.action.ReadValue<Vector2>();

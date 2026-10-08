@@ -317,17 +317,6 @@ public partial class @PlayerInputActions: IInputActionCollection2, IDisposable
                 },
                 {
                     ""name"": """",
-                    ""id"": ""a255e80b-4b87-4f36-ab61-17a5f3c9b23e"",
-                    ""path"": ""<Gamepad>/rightStick"",
-                    ""interactions"": """",
-                    ""processors"": """",
-                    ""groups"": """",
-                    ""action"": ""Look"",
-                    ""isComposite"": false,
-                    ""isPartOfComposite"": false
-                },
-                {
-                    ""name"": """",
                     ""id"": ""c5bffc93-f22e-417d-9a2d-9678549df1eb"",
                     ""path"": ""<Keyboard>/c"",
                     ""interactions"": """",

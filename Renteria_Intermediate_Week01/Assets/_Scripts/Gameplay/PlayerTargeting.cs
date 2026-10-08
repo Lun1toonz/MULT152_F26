@@ -6,7 +6,7 @@ public class PlayerTargeting : MonoBehaviour
 {
     public InputActionReference cycleTargetAction;
 
-    public bool IsLockedOn {get; private set    ; }
+    public bool IsLockedOn {get; private set;}
 
     private List<EnemyTarget> enemies = new List<EnemyTarget>();
 
@@ -14,9 +14,9 @@ public class PlayerTargeting : MonoBehaviour
 
     private EnemyTarget previousTarget;
 
-    public EnemyTarget CurrentTarget;
+    Color gray73 = new Color(0.7294f, 0.7294f, 0.7294f, 1f);
 
-    public EnemyTarget LockedTarget
+    public EnemyTarget CurrentTarget
     {
         get
         {
@@ -29,25 +29,35 @@ public class PlayerTargeting : MonoBehaviour
         }
     }
 
+    public EnemyTarget LockedTarget
+    {
+        get
+        {
+            if (currentIndex < 0 || currentIndex >= enemies.Count)
+            {
+                return null;
+            }
+            
+            return enemies[currentIndex];
+        }
+    }
+
     public void ToggleLock()
     {
-
         if (enemies.Count == 0)
         {
             return;
         }
+        
+        IsLockedOn = !IsLockedOn;
 
-    if (IsLockedOn)
+        if (IsLockedOn)
         {
-            IsLockedOn = false;
+            Debug.Log("Locked: " + LockedTarget.name);
         }
         else
         {
-            IsLockedOn = true;
-        }
-        {
-            currentIndex = -1;
-            previousTarget = null;
+            Debug.Log("Lock Released");
         }
     }
 
@@ -81,26 +91,22 @@ public class PlayerTargeting : MonoBehaviour
     }
 
     public void CycleTarget()
-
     {
 
         if (enemies.Count == 0)
         {
             return;
         }
+
         //Rest Previous Color
-        if  (previousTarget != null)
+        if (previousTarget != null)
         {
             Renderer oldR = previousTarget.GetComponent<Renderer>();
 
             if (oldR != null)
             {
-               oldR.material.SetColor("_BaseColor", Color.white); 
+                oldR.material.SetColor("_BaseColor", gray73);
             }
-            /*{
-                r.material.SetColor("_BaseColor", Color.white);
-            }
-        */
         }
 
         currentIndex++;
