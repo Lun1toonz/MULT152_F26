@@ -6,49 +6,52 @@ public class ThirdPersonCamera : MonoBehaviour
     [Header("References")]
     public Transform target;
     public InputActionReference lookAction;
+    public PlayerCameraManager cameraManager;
 
     [Header("Camera Settings")]
-    public float distance = 6f;
-    public float height = 3f;
+   
     public float rotationSpeed = 120f;
 
     [Header("Pitch Limits")]
     public float minPitch = -30f;
     public float maxPitch = 60f;
 
+    [Header("Offsets")]
+    public Vector3 offset;
+    public Vector3 normalOffset = new Vector3(0f, 3f, -6f);
+    public Vector3 focusOffset = new Vector3(1.25f, 2.5f, -3f);
+
+
     private float currentYaw;
     private float currentPitch = 20f;
+    private Vector3 currentOffset;
 
-    private void OnEnable()
+    public PlayerTargeting playerTargeting;
+
+    void Start()
     {
-        lookAction.action.Enable();
+        currentOffset = normalOffset;
     }
-
-    private void OnDisable()
-    {
-        lookAction.action.Disable();
-    }
-
     void LateUpdate()
     {
         Vector2 lookInput = lookAction.action.ReadValue<Vector2>();
-
         currentYaw += lookInput.x * rotationSpeed * Time.deltaTime;
         currentPitch -= lookInput.y * rotationSpeed * Time.deltaTime;
-
         currentPitch = Mathf.Clamp(currentPitch, minPitch, maxPitch);
-
+        Vector3 TargetOffset = cameraManager.IsAiming() ? focusOffset : normalOffset;
+        currentOffset = Vector3.Lerp(currentOffset, TargetOffset, 8f * Time.deltaTime);
         Quaternion rotation =
             Quaternion.Euler(currentPitch, currentYaw, 0f);
 
-        Vector3 offset =
-            rotation * new Vector3(0f, 0f, -distance);
+            Vector3 offset = rotation * currentOffset;
 
-        transform.position =
-            target.position +
-            Vector3.up * height +
-            offset;
+            if (playerTargeting != null && playerTargeting.IsLockedOn && playerTargeting.LockedTarget != null)
+            {
+                transform.LookAt(playerTargeting.LockedTarget.transform.position + Vector3.up * 1.5f);
+                return;
+            }
 
-        transform.LookAt(target.position + Vector3.up * 1.5f);
+            transform.position = target.position + offset;
+            transform.LookAt(target.position + Vector3.up * 1.5f);
     }
 }

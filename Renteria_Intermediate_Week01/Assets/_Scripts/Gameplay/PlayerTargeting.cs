@@ -6,13 +6,17 @@ public class PlayerTargeting : MonoBehaviour
 {
     public InputActionReference cycleTargetAction;
 
+    public bool IsLockedOn {get; private set    ; }
+
     private List<EnemyTarget> enemies = new List<EnemyTarget>();
 
     private int currentIndex = -1;
 
     private EnemyTarget previousTarget;
 
-    public EnemyTarget CurrentTarget
+    public EnemyTarget CurrentTarget;
+
+    public EnemyTarget LockedTarget
     {
         get
         {
@@ -22,6 +26,28 @@ public class PlayerTargeting : MonoBehaviour
             }
 
             return enemies[currentIndex];
+        }
+    }
+
+    public void ToggleLock()
+    {
+
+        if (enemies.Count == 0)
+        {
+            return;
+        }
+
+    if (IsLockedOn)
+        {
+            IsLockedOn = false;
+        }
+        else
+        {
+            IsLockedOn = true;
+        }
+        {
+            currentIndex = -1;
+            previousTarget = null;
         }
     }
 

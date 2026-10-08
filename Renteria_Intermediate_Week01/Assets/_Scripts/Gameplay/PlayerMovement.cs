@@ -6,6 +6,8 @@ public class PlayerMovement : MonoBehaviour
     public float moveSpeed = 5f;
     public InputActionReference moveAction;
 
+    public PlayerTargeting playerTargeting;
+
     private void OnEnable()
     {
         moveAction.action.Enable();
@@ -24,10 +26,16 @@ public class PlayerMovement : MonoBehaviour
         float vertical = move.y;
 
         Vector3 movement =
-            transform.forward * vertical +
-            transform.right * horizontal;
+            new Vector3(horizontal, 0f, vertical);
 
-        transform.position +=
-            movement * moveSpeed * Time.deltaTime;
+        transform.Translate(movement * moveSpeed * Time.deltaTime); 
+        //Debug.Log("Move: " + move + "| Player Position: " + transform.position);
+        if (playerTargeting.IsLockedOn && playerTargeting.LockedTarget != null)
+        {
+            Vector3 direction = playerTargeting.LockedTarget.transform.position - transform.position;
+            direction.y = 0f; // Keep the player upright
+            Quaternion targetRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, 8f * Time.deltaTime);
+        }
     }
 }
