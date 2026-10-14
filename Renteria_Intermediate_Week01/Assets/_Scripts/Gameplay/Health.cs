@@ -10,6 +10,17 @@ public class Health : MonoBehaviour
       currentHealth = maxHealth;
    }
 
+   
+public void TakeDamage(int damageAmount)
+{
+    currentHealth -= damageAmount;
+
+    Debug.Log(
+        gameObject.name +
+        " Health: " +
+        currentHealth);
+}
+
    void Update()
    {
       if (currentHealth <= 0 )
