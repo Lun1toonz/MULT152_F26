@@ -714,13 +714,13 @@ GameObject:
   - component: {fileID: 3889257346683149550}
   - component: {fileID: 5726389799389493387}
   - component: {fileID: 3519489763252469842}
-  - component: {fileID: 7455257406612966105}
   - component: {fileID: 4471406504432189661}
   - component: {fileID: 1889084120738018004}
+  - component: {fileID: 3883790749505189249}
+  - component: {fileID: 7455257406612966105}
   - component: {fileID: 7796078606562067164}
   - component: {fileID: 5859169511760991823}
   - component: {fileID: 6261573920111582508}
-  - component: {fileID: 3883790749505189249}
   - component: {fileID: 8973940046607189229}
   - component: {fileID: 3723214496099360850}
   m_Layer: 0
@@ -830,21 +830,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7455257406612966105
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7122169209365875059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b722a24142f039b49a8b92a6fc780c47, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  moveSpeed: 8
-  moveAction: {fileID: 8133248924268746681, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
-  targeting: {fileID: 8973940046607189229}
 --- !u!54 &4471406504432189661
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -885,57 +870,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DamageOnTouch
   damageAmount: 25
---- !u!114 &7796078606562067164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7122169209365875059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 210f878f21a065243acbb16368e20a98, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrab
-  grabAction: {fileID: 5258833767514870054, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
-  holdPoint: {fileID: 8377122091576231526}
-  carriedItemName: Nothing
-  carriedWeight: 0
---- !u!114 &5859169511760991823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7122169209365875059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2d4267ef17ddc7849877654396747fb7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
-  jumpForce: 8
-  jumpAction: {fileID: -7316883800264179315, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
-  groundCheck: {fileID: 434160764034946696}
-  groundDistance: 0.25
-  groundLayer:
-    serializedVersion: 2
-    m_Bits: 64
-  playerGrab: {fileID: 7796078606562067164}
---- !u!114 &6261573920111582508
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7122169209365875059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c5ffd385ae944249ab210dce0833244, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerThrow
-  throwAction: {fileID: 445260954502479654, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
-  playerGrab: {fileID: 7796078606562067164}
-  throwForce: 20
 --- !u!114 &3883790749505189249
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1030,6 +964,72 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &7455257406612966105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122169209365875059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b722a24142f039b49a8b92a6fc780c47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  moveSpeed: 8
+  moveAction: {fileID: 8133248924268746681, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  targeting: {fileID: 8973940046607189229}
+--- !u!114 &7796078606562067164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122169209365875059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 210f878f21a065243acbb16368e20a98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerGrab
+  grabAction: {fileID: 5258833767514870054, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  holdPoint: {fileID: 8377122091576231526}
+  carriedItemName: Nothing
+  carriedWeight: 0
+--- !u!114 &5859169511760991823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122169209365875059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d4267ef17ddc7849877654396747fb7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerJump
+  jumpForce: 8
+  jumpAction: {fileID: -7316883800264179315, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  groundCheck: {fileID: 434160764034946696}
+  groundDistance: 0.25
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  playerGrab: {fileID: 7796078606562067164}
+--- !u!114 &6261573920111582508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122169209365875059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7c5ffd385ae944249ab210dce0833244, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerThrow
+  throwAction: {fileID: 445260954502479654, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
+  playerGrab: {fileID: 7796078606562067164}
+  throwForce: 20
 --- !u!114 &8973940046607189229
 MonoBehaviour:
   m_ObjectHideFlags: 0

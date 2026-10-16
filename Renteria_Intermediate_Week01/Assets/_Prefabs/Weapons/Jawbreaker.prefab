@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &855197275840448887
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 254083512158017778, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_Name
+      value: Jawbreaker
+      objectReference: {fileID: 0}
+    - target: {fileID: 254083512158017778, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_TagString
+      value: Untagged
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1990800732522772414, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5166417396985984240, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 408d3c884cab8144cadacb2fa529f038, type: 2}
+    - target: {fileID: 5382954558905623236, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5532881375271923753, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5906688360238756863, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      propertyPath: m_IsKinematic
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 254083512158017778, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7736239739178558032}
+  m_SourcePrefab: {fileID: 100100000, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+--- !u!1 &601488933375463813 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 254083512158017778, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+  m_PrefabInstance: {fileID: 855197275840448887}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7736239739178558032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 601488933375463813}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a27f2381c97b05b4cac30c93bfe8ffd2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyProjectile
+  damage: 10
