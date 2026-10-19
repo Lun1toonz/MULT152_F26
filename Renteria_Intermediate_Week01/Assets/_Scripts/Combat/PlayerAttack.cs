@@ -50,8 +50,8 @@ private void OnDisable()
         {
             if (!hit.CompareTag("Enemy"))
                 continue;
-            Health health =
-                hit.GetComponent<Health>();
+            EnemyHealth health =
+                hit.GetComponent<EnemyHealth>();
             if (health == null)
                 continue;
             health.TakeDamage(damage);

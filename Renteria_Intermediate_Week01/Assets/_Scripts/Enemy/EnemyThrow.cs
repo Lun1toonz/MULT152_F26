@@ -19,8 +19,8 @@ public class EnemyThrow : MonoBehaviour
     void Update()
     {
 
-      //  if (player == null)
-   // return;
+       if (player == null)
+    return;
 
         timer += Time.deltaTime;
 
