@@ -19,22 +19,18 @@ public void TakeDamage(int damageAmount)
 {
     currentHealth -= damageAmount;
     healthSlider.value = currentHealth;
+
+    Debug.Log(gameObject.name + " Health: " + currentHealth);
   
    if (currentHealth <= 0)
    {
       Death(); 
-      
-    //Debug.Log(
-     //   gameObject.name +
-     //   " Health: " +
-    //    currentHealth);
+   }
+
 }
-
-
-   void Death()
+void Death()
    {
       Debug.Log(gameObject.name + " died");
       Destroy(gameObject);
    }
-}
 }
