@@ -1,9 +1,15 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 
 public class Health : MonoBehaviour
 {
+   [Header("Health Bar")]
    public Slider healthSlider;
+   public Image healthFill;
+   [Header("Health Text")]
+   public TMP_Text healthText;
+   [Header("Health Settings")]
    public int maxHealth = 100;
    public int currentHealth;
    
@@ -13,24 +19,37 @@ public class Health : MonoBehaviour
       currentHealth = maxHealth;
       healthSlider.maxValue = maxHealth;
       healthSlider.value = currentHealth;
+
+      healthFill.color = Color.green;
+      UpdateHealthUI();
    }
 
-public void TakeDamage(int damageAmount)
+public void TakeDamage(int damage)
 {
-    currentHealth -= damageAmount;
-    healthSlider.value = currentHealth;
+    currentHealth -= damage;
 
-    Debug.Log(gameObject.name + " Health: " + currentHealth);
+    currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+   // Debug.Log(gameObject.name + " Health: " + currentHealth);
+
+   UpdateHealthUI();
   
    if (currentHealth <= 0)
    {
       Death(); 
    }
-
 }
+private void UpdateHealthUI()
+   {
+      healthSlider.value = currentHealth;
+      healthText.text = "HP " + currentHealth + "/" + maxHealth;
+      healthFill.color = Color.Lerp(Color.red, Color.green, currentHealth / (float)maxHealth);
+   }
+
 void Death()
    {
       Debug.Log(gameObject.name + " died");
       Destroy(gameObject);
    }
-}
+   }
+

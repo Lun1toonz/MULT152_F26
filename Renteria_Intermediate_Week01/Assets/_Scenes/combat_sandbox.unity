@@ -270,6 +270,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   healthSlider: {fileID: 2111527241}
+  healthFill: {fileID: 0}
+  healthText: {fileID: 0}
   maxHealth: 100
   currentHealth: 0
 --- !u!114 &434355376 stripped
@@ -1105,7 +1107,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3972353098916013762, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}
       propertyPath: m_fontSize
-      value: 18
+      value: 44.75
       objectReference: {fileID: 0}
     - target: {fileID: 4353983307353865978, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1204,6 +1206,10 @@ PrefabInstance:
       value: -30
       objectReference: {fileID: 0}
     - target: {fileID: 6769977447101834697, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6769977447101834697, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
       objectReference: {fileID: 0}
@@ -1219,6 +1225,10 @@ PrefabInstance:
       propertyPath: playerJump
       value: 
       objectReference: {fileID: 434355377}
+    - target: {fileID: 8181934273566451018, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}
+      propertyPath: m_FillAmount
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
