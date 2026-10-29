@@ -274,6 +274,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   healthSlider: {fileID: 0}
+  healthFill: {fileID: 0}
+  healthText: {fileID: 0}
   maxHealth: 100
   currentHealth: 0
 --- !u!114 &4934723688165583627

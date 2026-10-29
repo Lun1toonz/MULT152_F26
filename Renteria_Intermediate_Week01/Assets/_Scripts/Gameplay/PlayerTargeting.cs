@@ -44,7 +44,7 @@ public class PlayerTargeting : MonoBehaviour
 
     public void ToggleLock()
     {
-        if (enemies.Count == 0)
+        if (CurrentTarget == null)
         {
             return;
         }
@@ -113,7 +113,8 @@ public class PlayerTargeting : MonoBehaviour
 
         if (currentIndex >= enemies.Count)
         {
-            currentIndex = 0;
+            ClearTarget();
+            return;
         }
 
         previousTarget = CurrentTarget;
@@ -126,5 +127,21 @@ public class PlayerTargeting : MonoBehaviour
         {
             r.material.SetColor("_BaseColor", Color.red);
         }
+    }
+    public void ClearTarget()
+    {
+        if (previousTarget != null)
+        {
+            Renderer oldR = previousTarget.GetComponent<Renderer>();
+            if (oldR != null)
+            {
+                oldR.material.SetColor("_BaseColor", gray73);
+            }
+        }
+
+        currentIndex = -1;
+        previousTarget = null;
+        IsLockedOn = false;
+        Debug.Log("Target Cleared");
     }
 }

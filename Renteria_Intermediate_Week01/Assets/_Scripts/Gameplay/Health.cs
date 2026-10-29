@@ -7,8 +7,10 @@ public class Health : MonoBehaviour
    [Header("Health Bar")]
    public Slider healthSlider;
    public Image healthFill;
+
    [Header("Health Text")]
    public TMP_Text healthText;
+
    [Header("Health Settings")]
    public int maxHealth = 100;
    public int currentHealth;
@@ -39,17 +41,27 @@ public void TakeDamage(int damage)
       Death(); 
    }
 }
+
+public void Heal(int amount)
+    {
+        currentHealth += amount;
+
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+        UpdateHealthUI();
+    }
 private void UpdateHealthUI()
    {
       healthSlider.value = currentHealth;
-      healthText.text = "HP " + currentHealth + "/" + maxHealth;
+      healthText.text = "HP " + currentHealth + " / " + maxHealth;
       healthFill.color = Color.Lerp(Color.red, Color.green, currentHealth / (float)maxHealth);
    }
 
 void Death()
    {
       Debug.Log(gameObject.name + " died");
-      Destroy(gameObject);
+      GameManager.Instance.GameOver();
+      //Destroy(gameObject);
    }
    }
 

@@ -723,6 +723,7 @@ GameObject:
   - component: {fileID: 6261573920111582508}
   - component: {fileID: 8973940046607189229}
   - component: {fileID: 3723214496099360850}
+  - component: {fileID: 220463380000521144}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1062,6 +1063,23 @@ MonoBehaviour:
   targeting: {fileID: 8973940046607189229}
   lockOnAction: {fileID: 6785332125963661003, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
   currentMode: 1
+--- !u!114 &220463380000521144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122169209365875059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c05aa226eb2fee341b39cfa3792e58e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  healthSlider: {fileID: 0}
+  healthFill: {fileID: 0}
+  healthText: {fileID: 0}
+  maxHealth: 100
+  currentHealth: 0
 --- !u!1 &8033039534075648855
 GameObject:
   m_ObjectHideFlags: 0
