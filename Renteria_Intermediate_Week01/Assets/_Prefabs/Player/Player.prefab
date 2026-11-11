@@ -389,7 +389,7 @@ MonoBehaviour:
   maxPitch: 60
   normalOffset: {x: 0, y: 3, z: -6}
   focusOffset: {x: 1.25, y: 2.5, z: -3}
-  targeting: {fileID: 0}
+  targeting: {fileID: 8973940046607189229}
 --- !u!1 &2601658724587966801
 GameObject:
   m_ObjectHideFlags: 0
@@ -741,7 +741,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 1.87, z: 0}
-  m_LocalScale: {x: 1.25, y: 1.87, z: 1.25}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8377122091576231526}
@@ -960,6 +960,14 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: fb463628-dfd5-4d88-87b8-e71b581c558e
     m_ActionName: 'Player/LockOn[/Keyboard/leftShift]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 188ec1bb-d39c-4ff1-8271-62629a18ea6a
+    m_ActionName: 'Player/Attack[/Keyboard/f]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 416325f2-4f54-4904-9f93-a8b14f612858
+    m_ActionName: 'Player/Pause[/Keyboard/p]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
