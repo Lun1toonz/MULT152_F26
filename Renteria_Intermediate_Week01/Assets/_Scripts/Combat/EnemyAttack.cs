@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour
 {
-    public int damage = 10;
-    public float attackRange = 2f;
-    public float attackCooldown = 1f;
+    [Header("Attack Configuration")]
+    public AttackConfig config;
     private float lastAttackTime;
     private Transform player; 
     private void Start()
     {
         GameObject playerObject =
             GameObject.FindGameObjectWithTag("Player");
+
         if (playerObject != null)
         {
             player = playerObject.transform;
@@ -18,32 +18,43 @@ public class EnemyAttack : MonoBehaviour
     }
     private void Update()
     {
-        if (Time.time < lastAttackTime + attackCooldown)
+        // Attack Configuration
+        if (config == null || player == null)
             return;
-        if (player == null)
+            
+        if (Time.time < lastAttackTime + config.cooldown)
             return;
+        
         float distance =
             Vector3.Distance(
                 transform.position,
                 player.position);
-        if (distance <= attackRange)
+
+         if (distance <= config.range)
+
         {
             Health health =
                 player.GetComponent<Health>();
+
             if (health == null)
                 return;
-            health.TakeDamage(damage);
+
+            health.TakeDamage(config.damage);
             lastAttackTime = Time.time;
+
             Debug.Log("Player Hit");
         }
     }
 
     private void OnDrawGizmosSelected()
 {
+     if (config == null)
+            return;
+
     Gizmos.color = Color.red;
     Gizmos.DrawWireSphere(
         transform.position,
-        attackRange);
+        config.range);
 }
 
 }

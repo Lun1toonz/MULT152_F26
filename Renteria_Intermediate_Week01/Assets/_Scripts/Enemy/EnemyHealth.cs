@@ -3,17 +3,27 @@ using UnityEngine.UI;
 public class EnemyHealth : MonoBehaviour
 {
     [Header("Settings")]
+     public HealthConfig config;
     public Slider healthSlider;
     public int health = 50;
     public int maxHealth = 50;
 
     [Header("Text Damage")]
-
-public GameObject damageTextPrefab;
-public Transform damageTextSpawnPoint;
+    public GameObject damageTextPrefab;
+    public Transform damageTextSpawnPoint;
 
     void Start()
     {
+        // Health Configuration
+        if (config != null)
+        {
+            maxHealth = config.maxHealth;
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + " has no HealthConfig assigned.");
+        }
+
         health = maxHealth;
 
         healthSlider.maxValue = maxHealth;

@@ -1086,6 +1086,7 @@ MonoBehaviour:
   healthSlider: {fileID: 0}
   healthFill: {fileID: 0}
   healthText: {fileID: 0}
+  config: {fileID: 11400000, guid: 355059422d1c9d449949a702aaaddd47, type: 2}
   maxHealth: 100
   currentHealth: 0
 --- !u!1 &8033039534075648855

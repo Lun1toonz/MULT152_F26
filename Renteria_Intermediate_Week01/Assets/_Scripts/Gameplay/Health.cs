@@ -12,12 +12,24 @@ public class Health : MonoBehaviour
    public TMP_Text healthText;
 
    [Header("Health Settings")]
+   public HealthConfig config;
    public int maxHealth = 100;
    public int currentHealth;
    
 
    void Start()
    {
+       // Health Configuration
+        if (config != null)
+        {
+            maxHealth = config.maxHealth;
+        }
+        else
+        {
+            Debug.LogWarning(gameObject.name + " has no HealthConfig assigned.");
+            maxHealth = 100;
+        }
+
       currentHealth = maxHealth;
       healthSlider.maxValue = maxHealth;
       healthSlider.value = currentHealth;
