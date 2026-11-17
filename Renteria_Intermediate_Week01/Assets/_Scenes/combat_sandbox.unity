@@ -176,6 +176,28 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+--- !u!114 &133302628 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8776157257379037141, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+  m_PrefabInstance: {fileID: 739028450}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5610ac484f9b43a7587a6f3f33cf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyThrow
+--- !u!114 &133302630 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4934723688165583627, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+  m_PrefabInstance: {fileID: 739028450}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82a9cdcff46cb441b0f4576cfd5ea5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
 --- !u!1 &223296141
 GameObject:
   m_ObjectHideFlags: 0
@@ -275,6 +297,10 @@ PrefabInstance:
       propertyPath: healthSlider
       value: 
       objectReference: {fileID: 2111527241}
+    - target: {fileID: 220463380000521144, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      propertyPath: damageEffects
+      value: 
+      objectReference: {fileID: 2060760238}
     - target: {fileID: 5821171105717788950, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -651,6 +677,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 658733455000805545, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 434355378}
+    - target: {fileID: 658733455000805545, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: enemyThrow
+      value: 
+      objectReference: {fileID: 133302628}
+    - target: {fileID: 658733455000805545, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: useNavMesh
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 658733455000805545, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 133302630}
     - target: {fileID: 1550327758810385403, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1385,6 +1427,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_Fast
       objectReference: {fileID: 0}
+    - target: {fileID: 7070523843804992300, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 434355378}
+    - target: {fileID: 7070523843804992300, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
+      propertyPath: enemyThrow
+      value: 
+      objectReference: {fileID: 1785820866}
+    - target: {fileID: 7070523843804992300, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
+      propertyPath: useNavMesh
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7070523843804992300, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 1785820868}
     - target: {fileID: 9131082939814262910, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1466,6 +1524,50 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+--- !u!114 &1734393946 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1850077206003956029, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
+  m_PrefabInstance: {fileID: 1804826117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5610ac484f9b43a7587a6f3f33cf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyThrow
+--- !u!114 &1734393948 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2602041413863615971, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
+  m_PrefabInstance: {fileID: 1804826117}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82a9cdcff46cb441b0f4576cfd5ea5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
+--- !u!114 &1785820866 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1364852271474216016, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
+  m_PrefabInstance: {fileID: 1291820721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22e5610ac484f9b43a7587a6f3f33cf5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyThrow
+--- !u!114 &1785820868 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3404836093890173070, guid: 6ad5ad566c2aaef479c61c00d7fb10cc, type: 3}
+  m_PrefabInstance: {fileID: 1291820721}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a82a9cdcff46cb441b0f4576cfd5ea5c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
 --- !u!1001 &1804826117
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1526,6 +1628,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy_Ranged
       objectReference: {fileID: 0}
+    - target: {fileID: 7585096945360676417, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 434355378}
+    - target: {fileID: 7585096945360676417, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
+      propertyPath: enemyThrow
+      value: 
+      objectReference: {fileID: 1734393946}
+    - target: {fileID: 7585096945360676417, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
+      propertyPath: useNavMesh
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7585096945360676417, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
+      propertyPath: enemyHealth
+      value: 
+      objectReference: {fileID: 1734393948}
     - target: {fileID: 8494977522183736595, guid: 33236a7dc4c73d2458177388b4e404cc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1596,6 +1714,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ea93d61c97270474eb9f2968df8e276b, type: 3}
+--- !u!114 &2060760238 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4183106950590553524, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}
+  m_PrefabInstance: {fileID: 1280101298}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6abd1f048c820c74b86fc845e49bf9e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerDamageEffects
 --- !u!114 &2111527241 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6062385881704503781, guid: 47385dbe7313f674faf1fa1fbd41d056, type: 3}

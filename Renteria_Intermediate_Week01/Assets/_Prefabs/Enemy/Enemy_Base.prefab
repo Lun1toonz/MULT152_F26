@@ -250,9 +250,9 @@ GameObject:
   - component: {fileID: 6669809345155996053}
   - component: {fileID: 508822877895288879}
   - component: {fileID: 4934723688165583627}
-  - component: {fileID: 4746637989676838762}
   - component: {fileID: -8000493873837575968}
   - component: {fileID: 8776157257379037141}
+  - component: {fileID: 658733455000805545}
   m_Layer: 0
   m_Name: Enemy_Base
   m_TagString: Enemy
@@ -373,28 +373,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a82a9cdcff46cb441b0f4576cfd5ea5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyHealth
-  config: {fileID: 11400000, guid: c355a374d7b739a49a0c2a569550c103, type: 2}
-  healthSlider: {fileID: 8205830804893469305}
-  health: 50
   maxHealth: 50
+  health: 50
+  healthSlider: {fileID: 8205830804893469305}
   damageTextPrefab: {fileID: 7845857978932786020, guid: 07855c9e4ea013b4ebb5f0c66d0f1b24, type: 3}
   damageTextSpawnPoint: {fileID: 5988695052511801970}
---- !u!114 &4746637989676838762
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3578228604226649938}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b56fc5226fed47647a02ccf9e5eb328b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemySearchPlayer
-  player: {fileID: 0}
-  moveSpeed: 3
-  detectionRange: 15
-  attackRange: 8
+  deathEffect: {fileID: 0}
+  destroyDelay: 2
+  flashDuration: 0.1
 --- !u!114 &-8000493873837575968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -407,6 +393,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5740a4a2cc0716a4f81f4c3645b24a6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
+  normalColor: {r: 0.7294, g: 0.7294, b: 0.7294, a: 1}
+  targetedColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &8776157257379037141
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -423,8 +411,29 @@ MonoBehaviour:
   projectilePrefab: {fileID: 604388486610705262, guid: e65843bd6b1154d47a8b9b2b55a162b7, type: 3}
   throwPoint: {fileID: 6984036405306799994}
   throwForce: 15
-  attackRange: 8
   attackCooldown: 2
+--- !u!114 &658733455000805545
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3578228604226649938}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd73e2d2dda25a14e976145248d88b93, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAI
+  player: {fileID: 0}
+  agent: {fileID: 0}
+  enemyThrow: {fileID: 8776157257379037141}
+  enemyHealth: {fileID: 4934723688165583627}
+  useNavMesh: 0
+  moveSpeed: 3.5
+  rotationSpeed: 10
+  detectionRange: 15
+  attackRange: 8
+  currentState: 0
 --- !u!1 &4379627939058423974
 GameObject:
   m_ObjectHideFlags: 0

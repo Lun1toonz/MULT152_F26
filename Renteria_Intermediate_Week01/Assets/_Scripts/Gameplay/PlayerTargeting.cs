@@ -6,15 +6,13 @@ public class PlayerTargeting : MonoBehaviour
 {
     public InputActionReference cycleTargetAction;
 
-    public bool IsLockedOn {get; private set;}
+    public bool IsLockedOn { get; private set; }
 
     private List<EnemyTarget> enemies = new List<EnemyTarget>();
 
     private int currentIndex = -1;
 
     private EnemyTarget previousTarget;
-
-    Color gray73 = new Color(0.7294f, 0.7294f, 0.7294f, 1f);
 
     public EnemyTarget CurrentTarget
     {
@@ -37,7 +35,7 @@ public class PlayerTargeting : MonoBehaviour
             {
                 return null;
             }
-            
+
             return enemies[currentIndex];
         }
     }
@@ -48,12 +46,12 @@ public class PlayerTargeting : MonoBehaviour
         {
             return;
         }
-        
+
         IsLockedOn = !IsLockedOn;
 
         if (IsLockedOn)
         {
-            Debug.Log("Locked: " + LockedTarget.name);
+           Debug.Log("Locked: " + LockedTarget.name); 
         }
         else
         {
@@ -92,7 +90,6 @@ public class PlayerTargeting : MonoBehaviour
 
     public void CycleTarget()
     {
-
         if (enemies.Count == 0)
         {
             return;
@@ -101,12 +98,7 @@ public class PlayerTargeting : MonoBehaviour
         //Rest Previous Color
         if (previousTarget != null)
         {
-            Renderer oldR = previousTarget.GetComponent<Renderer>();
-
-            if (oldR != null)
-            {
-                oldR.material.SetColor("_BaseColor", gray73);
-            }
+            previousTarget.SetTargeted(false);
         }
 
         currentIndex++;
@@ -121,27 +113,20 @@ public class PlayerTargeting : MonoBehaviour
 
         Debug.Log("Target Selected: " + CurrentTarget.name);
 
-        Renderer r = CurrentTarget.GetComponent<Renderer>();
-
-        if (r != null)
-        {
-            r.material.SetColor("_BaseColor", Color.red);
-        }
+        CurrentTarget.SetTargeted(true);
     }
+
     public void ClearTarget()
     {
         if (previousTarget != null)
         {
-            Renderer oldR = previousTarget.GetComponent<Renderer>();
-            if (oldR != null)
-            {
-                oldR.material.SetColor("_BaseColor", gray73);
-            }
+            previousTarget.SetTargeted(false);
         }
 
         currentIndex = -1;
         previousTarget = null;
         IsLockedOn = false;
+
         Debug.Log("Target Cleared");
     }
 }
