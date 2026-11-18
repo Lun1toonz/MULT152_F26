@@ -63,12 +63,62 @@ public class EncounterDirector : MonoBehaviour
 
     private void SpawnEnemy(SpawnProfile profile)
     {
+        if (profile.enemyTypes.Count == 0)
+        {
+            return;
+        }
+
+        EnemyType enemyType = profile.enemyTypes[Random.Range(0, profile.enemyTypes.Count)];
         
+        EnemySpawnPoint spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Count)];
+
+        GameObject enemy = Instantiate(enemyType.enemyPrefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
+
+        activeEnemies.Add(enemy);
+        
+        ScaleEnemy(enemy);
+
+        StartCoroutine(TrackEnemy(enemy));
+    }
+
+    private IEnumerator TrackEnemy(GameObject enemy)
+    {
+        yield return new WaitUntil(() => enemy == null);
+        activeEnemies.Remove(enemy);
+    }
+
+    private void ScaleEnemy(GameObject enemy)
+    {
+        EnemyHealth health = enemy.GetComponent<EnemyHealth>();
+        if (health != null)
+        {
+            int bonus = Mathf.Max(0, difficultyModifier * 10);
+
+            health.maxHealth += bonus;
+            health.health = health.maxHealth;
+
+            if (health.healthSlider != null)
+            {
+                health.healthSlider.maxValue = health.maxHealth;
+                health.healthSlider.value = health.health;
+            }
+        }
     }
 
     private void EvaluatePerformance()
     {
-        
+        float clearTime = Time.time - encounterStartTime;
+        Debug.Log($"Encounter ClearTime: {clearTime}");
+
+        if (clearTime < fastKillThreshold)
+        {
+            difficultyModifier = Mathf.Min(difficultyModifier + 1, maxDifficultyBonus);
+        }
+        else if (clearTime > slowKillThreshold)
+        {
+            difficultyModifier = Mathf.Max(difficultyModifier - 1, minDifficultyBonus);
+        }
+        difficultyModifier = Mathf.Clamp(difficultyModifier, minDifficultyBonus, maxDifficultyBonus);
     }
 
     private SpawnProfile GetRandomProfile()
@@ -78,6 +128,11 @@ public class EncounterDirector : MonoBehaviour
 
     private void RefreshTargeting()
     {
-        
+        PlayerTargeting targeting = FindAnyObjectByType<PlayerTargeting>();
+
+        if (targeting != null)
+        {
+            targeting.RefreshTargets();
+        }
     }
 }
