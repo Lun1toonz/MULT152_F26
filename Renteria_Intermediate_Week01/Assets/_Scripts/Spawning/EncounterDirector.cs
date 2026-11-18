@@ -24,7 +24,7 @@ public class EncounterDirector : MonoBehaviour
 
     private void Start()
     {
-        
+        StartCoroutine(EncounterRoutine());
     }
 
     private IEnumerator EncounterRoutine()

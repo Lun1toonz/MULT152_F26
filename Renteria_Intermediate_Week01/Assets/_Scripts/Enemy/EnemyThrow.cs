@@ -52,6 +52,20 @@ public class EnemyThrow : MonoBehaviour
             return;
         }
 
+        if (player == null)
+        {
+            GameObject playerObj = GameObject.FindGameObjectWithTag("Player");
+            if (playerObj != null)
+            {
+               player = playerObj.transform;
+            }
+            else
+            {
+                Debug.LogWarning("Player not found!");
+                return;
+            }
+        }
+
         GameObject projectile = Instantiate(projectilePrefab, throwPoint.position, Quaternion.identity);
 
         Rigidbody rb = projectile.GetComponent<Rigidbody>();
