@@ -79,7 +79,8 @@ public class EncounterDirector : MonoBehaviour
         if (capsule != null)
         {
             Vector3 pos = enemy.transform.position;
-            pos.y += capsule.height * 0.5f;
+            // Adjust spawn height based on enemy scale
+            pos.y += capsule.height * 0.5f * enemy.transform.lossyScale.y;
             enemy.transform.position = pos;
         }
 

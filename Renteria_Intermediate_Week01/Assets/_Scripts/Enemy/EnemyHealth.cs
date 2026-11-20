@@ -21,6 +21,7 @@ public class EnemyHealth : MonoBehaviour
 
     [Header("Flash")]
     public float flashDuration = 0.1f;
+    public Color damageColor = Color.red;
 
     private Renderer rend;
     private EnemyTarget enemyTarget;
@@ -85,26 +86,26 @@ public class EnemyHealth : MonoBehaviour
     }
 
     private IEnumerator FlashHit()
+{
+    if (rend == null)
+        yield break;
+
+    if (rend.material.HasProperty("_BaseColor"))
     {
-        if (rend == null)
-            yield break;
-
-        if (rend.material.HasProperty("_BaseColor"))
-        {
-            rend.material.SetColor("_BaseColor", Color.white);
-        }
-        else if (rend.material.HasProperty("_Color"))
-        {
-            rend.material.color = Color.white;
-        }
-
-        yield return new WaitForSeconds(flashDuration);
-
-        if (enemyTarget != null)
-        {
-            enemyTarget.RefreshColor();
-        }
+        rend.material.SetColor("_BaseColor", damageColor);
     }
+    else if (rend.material.HasProperty("_Color"))
+    {
+        rend.material.color = damageColor;
+    }
+
+    yield return new WaitForSeconds(flashDuration);
+
+    if (enemyTarget != null)
+    {
+        enemyTarget.RefreshColor();
+    }
+}
 
     private void Die()
     {

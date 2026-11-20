@@ -380,7 +380,8 @@ MonoBehaviour:
   damageTextSpawnPoint: {fileID: 5988695052511801970}
   deathEffect: {fileID: 0}
   destroyDelay: 2
-  flashDuration: 0.1
+  flashDuration: 0.15
+  damageColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &-8000493873837575968
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -394,7 +395,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
   normalColor: {r: 0.47450984, g: 0.3137255, b: 0.227451, a: 1}
-  targetedColor: {r: 1, g: 0, b: 0, a: 1}
+  targetedColor: {r: 0.8941177, g: 0.6509804, b: 0, a: 1}
 --- !u!114 &8776157257379037141
 MonoBehaviour:
   m_ObjectHideFlags: 0

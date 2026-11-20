@@ -16,11 +16,11 @@ public class EnemySpawnPoint : MonoBehaviour
         Vector3 position = transform.position + new Vector3(circle.x, 0f, circle.y);
 
         Ray ray = new Ray(position + Vector3.up * rayCastHeight, Vector3.down);
-
-        if (Physics.Raycast(ray, out RaycastHit hit, rayCastDistance))
-        {
-            position.y = hit.point.y;
-        }
+        // Raycast only against the Ground layer
+    if (Physics.Raycast(ray, out RaycastHit hit, rayCastDistance, LayerMask.GetMask("Ground")))
+    {
+    position.y = hit.point.y;
+    }
 
         return position;
     }

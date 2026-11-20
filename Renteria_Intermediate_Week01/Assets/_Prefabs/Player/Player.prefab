@@ -988,6 +988,7 @@ MonoBehaviour:
   moveSpeed: 8
   moveAction: {fileID: 8133248924268746681, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
   targeting: {fileID: 8973940046607189229}
+  moveReference: {fileID: 3043482941717459293}
 --- !u!114 &7796078606562067164
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1086,9 +1087,9 @@ MonoBehaviour:
   healthSlider: {fileID: 0}
   healthFill: {fileID: 0}
   healthText: {fileID: 0}
-  config: {fileID: 11400000, guid: 355059422d1c9d449949a702aaaddd47, type: 2}
   maxHealth: 100
   currentHealth: 0
+  damageEffects: {fileID: 0}
 --- !u!1 &8033039534075648855
 GameObject:
   m_ObjectHideFlags: 0

@@ -115,17 +115,21 @@ public class EnemyAI : MonoBehaviour
 
         else
         {
-            Vector3 direction = (player.position - transform.position).normalized;
-            transform.position += direction * moveSpeed * Time.deltaTime;
-            direction.y = 0;
+        Vector3 direction = (player.position - transform.position);
 
-            if (direction != Vector3.zero)
-            {
-                Quaternion targetRotation = Quaternion.LookRotation(direction);
+        // Prevent vertical movement
+        direction.y = 0;
+        direction.Normalize();
 
-                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
-            }
-        }
+        transform.position += direction * moveSpeed * Time.deltaTime;
+
+        if (direction != Vector3.zero)
+    {
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+
+        transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+    }
+}
 
         if (distance <= attackRange)
         {
