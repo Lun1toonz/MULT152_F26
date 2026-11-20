@@ -1103,6 +1103,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f623fa27ffb08804fa8ca8e7729f9013, type: 2}
   spawnPoints:
   - {fileID: 1894932399}
+  minSpawnDistance: 2
   fastKillThreshold: 10
   slowKillThreshold: 30
   minDifficultyBonus: -3
@@ -1785,6 +1786,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7471b14b2b4071e40a29bf81736653c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawnPoint
+  spawnRadius: 4
+  rayCastHeight: 10
+  rayCastDistance: 20
 --- !u!1001 &1942579002
 PrefabInstance:
   m_ObjectHideFlags: 0

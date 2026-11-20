@@ -10,7 +10,6 @@ public class CrosshairController : MonoBehaviour
     public Color targetColor = Color.red;
 
     public PlayerTargeting playerTargeting;
-    public PlayerCameraManager playerCameraManager;
     public PlayerCameraManager cameraManager;
 
     void Update()

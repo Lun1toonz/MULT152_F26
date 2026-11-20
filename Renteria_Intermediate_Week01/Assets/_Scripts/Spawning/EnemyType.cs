@@ -5,6 +5,6 @@ public class EnemyType : ScriptableObject
 {
     public string enemyName;
     public GameObject enemyPrefab;
-    [Min(1) ]
+    [Min(1)]
     public int difficultyValue = 1;
 }

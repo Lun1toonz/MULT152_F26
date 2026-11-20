@@ -4,7 +4,7 @@ using TMPro;
 
 public class TargetUI : MonoBehaviour
 {
-    [Header("Setup ")]
+    [Header("Setup")]
     public PlayerTargeting playerTargeting;
     public GameObject targetPanel;
     public TMP_Text targetNameText;

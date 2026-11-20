@@ -12,7 +12,7 @@ public class EnemyTarget : MonoBehaviour
 
     private void Awake()
     {
-        renderers = GetComponentsInChildren<Renderer>();
+        renderers = GetComponents<Renderer>();
 
         ApplyColor(normalColor);
     }

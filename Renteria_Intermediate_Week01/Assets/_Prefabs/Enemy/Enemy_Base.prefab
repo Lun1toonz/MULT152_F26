@@ -393,7 +393,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5740a4a2cc0716a4f81f4c3645b24a6e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTarget
-  normalColor: {r: 0.7294, g: 0.7294, b: 0.7294, a: 1}
+  normalColor: {r: 0.47450984, g: 0.3137255, b: 0.227451, a: 1}
   targetedColor: {r: 1, g: 0, b: 0, a: 1}
 --- !u!114 &8776157257379037141
 MonoBehaviour:

@@ -9,6 +9,7 @@ public class EncounterDirector : MonoBehaviour
 
     [Header("Spawn Points")]
     [SerializeField] private List<EnemySpawnPoint> spawnPoints = new();
+    [SerializeField] private float minSpawnDistance = 2;
 
     [Header("Difficulty Setting")]
     [SerializeField] private float fastKillThreshold = 10f;
@@ -72,7 +73,15 @@ public class EncounterDirector : MonoBehaviour
         
         EnemySpawnPoint spawnPoint = spawnPoints[Random.Range(0, spawnPoints.Count)];
 
-        GameObject enemy = Instantiate(enemyType.enemyPrefab, spawnPoint.transform.position, spawnPoint.transform.rotation);
+        GameObject enemy = Instantiate(enemyType.enemyPrefab, GetValidSpawnPosition(spawnPoint), spawnPoint.transform.rotation);
+        CapsuleCollider capsule = enemy.GetComponent<CapsuleCollider>();
+
+        if (capsule != null)
+        {
+            Vector3 pos = enemy.transform.position;
+            pos.y += capsule.height * 0.5f;
+            enemy.transform.position = pos;
+        }
 
         activeEnemies.Add(enemy);
         
@@ -80,7 +89,33 @@ public class EncounterDirector : MonoBehaviour
 
         StartCoroutine(TrackEnemy(enemy));
     }
+// Enemy Spawn Separation
+private Vector3 GetValidSpawnPosition(EnemySpawnPoint spawnPoint)
+{
+    for (int i = 0; i < 10; i++)
+    {
+        Vector3 candidate = spawnPoint.GetSpawnPosition();
 
+        Collider[] overlaps = Physics.OverlapSphere(candidate, minSpawnDistance);
+
+        bool blocked = false;
+
+        foreach (Collider col in overlaps)
+        {
+            if (col.GetComponent<EnemyHealth>() != null)
+            {
+                blocked = true;
+                break;
+            }
+        }
+
+        if (!blocked)
+        {
+            return candidate;
+        }
+    }
+    return spawnPoint.GetSpawnPosition();
+}
     private IEnumerator TrackEnemy(GameObject enemy)
     {
         yield return new WaitUntil(() => enemy == null);
@@ -112,13 +147,14 @@ public class EncounterDirector : MonoBehaviour
 
         if (clearTime < fastKillThreshold)
         {
-            difficultyModifier = Mathf.Min(difficultyModifier + 1, maxDifficultyBonus);
+            difficultyModifier++;
         }
         else if (clearTime > slowKillThreshold)
         {
-            difficultyModifier = Mathf.Max(difficultyModifier - 1, minDifficultyBonus);
+             difficultyModifier--;
         }
         difficultyModifier = Mathf.Clamp(difficultyModifier, minDifficultyBonus, maxDifficultyBonus);
+         Debug.Log($"Difficulty Modifier: {difficultyModifier}");
     }
 
     private SpawnProfile GetRandomProfile()
