@@ -8,6 +8,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 658733455000805545, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: useNavMesh
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3578228604226649938, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
       propertyPath: m_Name
       value: Enemy_Rock
@@ -63,6 +67,18 @@ PrefabInstance:
     - target: {fileID: 5026770602998384128, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8523211035574585958, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: m_Height
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8523211035574585958, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: m_Radius
+      value: 0.375
+      objectReference: {fileID: 0}
+    - target: {fileID: 8523211035574585958, guid: 217a85a87970cf24e9b77675e27120dd, type: 3}
+      propertyPath: m_BaseOffset
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
