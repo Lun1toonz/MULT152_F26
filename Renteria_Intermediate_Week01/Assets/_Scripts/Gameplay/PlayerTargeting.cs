@@ -80,41 +80,64 @@ public class PlayerTargeting : MonoBehaviour
     }
 
     public void RefreshTargets()
+{
+    // Custom fix: Remove destroyed enemies to prevent MissingReferenceException.
+    EnemyTarget selected = previousTarget;
+
+    enemies.Clear();
+
+    EnemyTarget[] foundTargets =
+        FindObjectsByType<EnemyTarget>(FindObjectsInactive.Include);
+
+    foreach (EnemyTarget enemy in foundTargets)
     {
-        enemies.Clear();
-
-        EnemyTarget[] foundTargets = FindObjectsByType<EnemyTarget>(FindObjectsInactive.Include);
-
-        enemies.AddRange(foundTargets);
+        if (enemy != null && enemy.isActiveAndEnabled)
+        {
+            enemies.Add(enemy);
+        }
     }
+
+    // Keep the selected target if it still exists.
+    currentIndex = selected != null ? enemies.IndexOf(selected) : -1;
+
+    if (currentIndex == -1)
+    {
+        previousTarget = null;
+        IsLockedOn = false;
+    }
+}
 
     public void CycleTarget()
+{
+    // Custom fix: Refresh targets before cycling to avoid destroyed enemy references.
+    RefreshTargets();
+
+    if (enemies.Count == 0)
     {
-        if (enemies.Count == 0)
-        {
-            return;
-        }
-
-        //Rest Previous Color
-        if (previousTarget != null)
-        {
-            previousTarget.SetTargeted(false);
-        }
-
-        currentIndex++;
-
-        if (currentIndex >= enemies.Count)
-        {
-            ClearTarget();
-            return;
-        }
-
-        previousTarget = CurrentTarget;
-
-        Debug.Log("Target Selected: " + CurrentTarget.name);
-
-        CurrentTarget.SetTargeted(true);
+        ClearTarget();
+        return;
     }
+
+    // Reset Previous Color
+    if (previousTarget != null)
+    {
+        previousTarget.SetTargeted(false);
+    }
+
+    currentIndex++;
+
+    if (currentIndex >= enemies.Count)
+    {
+        ClearTarget();
+        return;
+    }
+
+    previousTarget = CurrentTarget;
+
+    Debug.Log("Target Selected: " + CurrentTarget.name);
+
+    CurrentTarget.SetTargeted(true);
+}
 
     public void ClearTarget()
     {
