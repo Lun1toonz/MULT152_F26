@@ -19,10 +19,15 @@ public class PlayerJump : MonoBehaviour
 
    private Rigidbody rb;
 
-   private bool isGrounded;
+private bool isGrounded;
 
-   public float CurrentJumpForce {get; private set;}
+// Grounded State for Animator
+public bool IsGrounded
+{
+    get { return isGrounded; }
+}
 
+public float CurrentJumpForce {get; private set;}
     void Start()
     {
         rb = GetComponent<Rigidbody>();

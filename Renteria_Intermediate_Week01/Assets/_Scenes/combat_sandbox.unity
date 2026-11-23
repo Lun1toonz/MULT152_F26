@@ -390,6 +390,10 @@ PrefabInstance:
       propertyPath: damageEffects
       value: 
       objectReference: {fileID: 2060760238}
+    - target: {fileID: 5326273569852441147, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: b136155199c422f4eba0abed84e8e7a3, type: 2}
     - target: {fileID: 5821171105717788950, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -457,14 +461,33 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 434355382}
   m_SourcePrefab: {fileID: 100100000, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+--- !u!95 &434355374 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5326273569852441147, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+  m_PrefabInstance: {fileID: 434355373}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &434355375 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7455257406612966105, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+  m_PrefabInstance: {fileID: 434355373}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434355379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b722a24142f039b49a8b92a6fc780c47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!114 &434355376 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8973940046607189229, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
   m_PrefabInstance: {fileID: 434355373}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 434355379}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: f53de54f8d5539740aed24f2605ed9cf, type: 3}
@@ -475,7 +498,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5859169511760991823, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
   m_PrefabInstance: {fileID: 434355373}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 434355379}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2d4267ef17ddc7849877654396747fb7, type: 3}
@@ -486,12 +509,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7309030487690696316, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
   m_PrefabInstance: {fileID: 434355373}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &434355379 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+  m_PrefabInstance: {fileID: 434355373}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &434355380 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7796078606562067164, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
   m_PrefabInstance: {fileID: 434355373}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 434355379}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 210f878f21a065243acbb16368e20a98, type: 3}
@@ -502,12 +530,29 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3723214496099360850, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
   m_PrefabInstance: {fileID: 434355373}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 434355379}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c20d2c90e5367dc4db0904df697f068c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCameraManager
+--- !u!114 &434355382
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 434355379}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c82f6e34658615b418f909b39c37c651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimatorController
+  animator: {fileID: 434355374}
+  movement: {fileID: 434355375}
+  playerJump: {fileID: 434355377}
+  targeting: {fileID: 434355376}
+  maxMoveSpeed: 8
 --- !u!1 &515841022
 GameObject:
   m_ObjectHideFlags: 0
