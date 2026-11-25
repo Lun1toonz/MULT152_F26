@@ -402,6 +402,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6261573920111582508, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      propertyPath: playerAnimatorController
+      value: 
+      objectReference: {fileID: 434355382}
     - target: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       propertyPath: m_Name
       value: Player
