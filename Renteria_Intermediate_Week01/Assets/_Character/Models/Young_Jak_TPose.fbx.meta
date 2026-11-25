@@ -1,9 +1,74 @@
 fileFormatVersion: 2
-guid: bdbcade20a6ab07488071a8e656efb2f
+guid: 6a23e54aec634d14c8c1d0dedded5d7c
 ModelImporter:
   serializedVersion: 24501
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-blackstrap
+    second: {fileID: 2800000, guid: 0139df9d97c13194fa75bd9ec12ed92d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-brownstrap
+    second: {fileID: 2800000, guid: f34e12705d5738c49a991d94233d6e45, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-clips
+    second: {fileID: 2800000, guid: a8a4ecb49eb84cd4f9ca443a86ff87d9, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-eye
+    second: {fileID: 2800000, guid: 896d03da12cd72e49b0d3d5d60bbd993, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-face
+    second: {fileID: 2800000, guid: f412abcd4432c1c48b1afb2745285942, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-finger
+    second: {fileID: 2800000, guid: 784c2880e33d69f47874e57432a37373, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-foot
+    second: {fileID: 2800000, guid: 90f106cd89765334f85017d7acf60f7e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-hair
+    second: {fileID: 2800000, guid: 5a5776156893f774392e451b07264cd6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-helmet
+    second: {fileID: 2800000, guid: fb5ae9ab457a8374fb4f824eaa900d47, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-medallion
+    second: {fileID: 2800000, guid: 658bb97c31902034492f8b48bf0ae3b7, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-overalls
+    second: {fileID: 2800000, guid: 579699cf6dad0f542a191bb55ea8b803, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-sash
+    second: {fileID: 2800000, guid: 631ccdccef063504cb828aa4ee9705f6, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: kid-lorez-shirt
+    second: {fileID: 2800000, guid: aed411264970259418d5d530338e41ef, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -30,36 +95,7 @@ ModelImporter:
     animationWrapMode: 0
     extraExposedTransformPaths: []
     extraUserProperties: []
-    clipAnimations:
-    - serializedVersion: 16
-      name: Jak_Throw
-      takeName: mixamo.com
-      internalID: -203655887218126122
-      firstFrame: 0
-      lastFrame: 88
-      wrapMode: 0
-      orientationOffsetY: 0
-      level: 0
-      cycleOffset: 0
-      loop: 0
-      hasAdditiveReferencePose: 0
-      loopTime: 0
-      loopBlend: 0
-      loopBlendOrientation: 0
-      loopBlendPositionY: 0
-      loopBlendPositionXZ: 0
-      keepOriginalOrientation: 0
-      keepOriginalPositionY: 1
-      keepOriginalPositionXZ: 0
-      heightFromFeet: 0
-      mirror: 0
-      bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
-      curves: []
-      events: []
-      transformMask: []
-      maskType: 3
-      maskSource: {instanceID: 0}
-      additiveReferencePoseFrame: 0
+    clipAnimations: []
     isReadable: 0
   meshes:
     lODScreenPercentages: []
@@ -556,11 +592,11 @@ ModelImporter:
     hasTranslationDoF: 0
     hasExtraRoot: 1
     skeletonHasParents: 1
-  lastHumanDescriptionAvatarSource: {fileID: 9000000, guid: 6a23e54aec634d14c8c1d0dedded5d7c, type: 3}
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 3
   humanoidOversampling: 1
-  avatarSetup: 2
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0

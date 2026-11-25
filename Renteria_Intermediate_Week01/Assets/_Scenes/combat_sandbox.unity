@@ -390,6 +390,10 @@ PrefabInstance:
       propertyPath: damageEffects
       value: 
       objectReference: {fileID: 2060760238}
+    - target: {fileID: 2236764280188213313, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 5326273569852441147, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       propertyPath: m_Controller
       value: 

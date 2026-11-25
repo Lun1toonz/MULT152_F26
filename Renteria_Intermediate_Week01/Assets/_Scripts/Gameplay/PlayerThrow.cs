@@ -7,6 +7,8 @@ public class PlayerThrow : MonoBehaviour
 
    public PlayerGrab playerGrab;
 
+    public PlayerAnimatorController playerAnimatorController;
+
    public float throwForce = 20f;
 
    void Update()
@@ -63,8 +65,14 @@ public class PlayerThrow : MonoBehaviour
 
         playerGrab.ReleaseHeldObject();
 
-        rb.isKinematic = false;
-        rb.AddForce(transform.forward * throwForce, ForceMode.Impulse);
+    rb.isKinematic = false;
+    rb.AddForce(transform.forward * throwForce, ForceMode.Impulse);
+
+    // Play Throw Animation
+    if (playerAnimatorController != null)
+    {
+        playerAnimatorController.PlayThrow();
     }
+     }
     }
 
