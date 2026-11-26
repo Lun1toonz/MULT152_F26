@@ -4,6 +4,7 @@ using TMPro;
 
 public class Health : MonoBehaviour
 {
+    public System.Action<int> OnHealthChanged;
     [Header("Health Bar")]
     public Slider healthSlider;
     public Image healthFill;
@@ -16,6 +17,8 @@ public class Health : MonoBehaviour
     public int currentHealth;
 
     [Header("Damage")]
+    [SerializeField]
+    private PlayerMeshFlash playerMeshFlash;
     [SerializeField] private PlayerDamageEffects damageEffects;
 
     void Start()
@@ -36,7 +39,14 @@ public class Health : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
         damageEffects.ShowDamageFlash();
 
+         if (playerMeshFlash != null)
+        {
+            playerMeshFlash.Flash();
+        }
+
         UpdateHealthUI();
+
+        OnHealthChanged?.Invoke(currentHealth);
 
         if (currentHealth <= 0)
         {
@@ -51,6 +61,8 @@ public class Health : MonoBehaviour
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
 
         UpdateHealthUI();
+
+        OnHealthChanged?.Invoke(currentHealth);
     }
 
     private void UpdateHealthUI()
@@ -60,6 +72,15 @@ public class Health : MonoBehaviour
         healthText.text = "HP " + currentHealth + " / " + maxHealth;
 
         healthFill.color = Color.Lerp(Color.red, Color.green, currentHealth/(float)maxHealth);
+
+        if (currentHealth < 30)
+        {
+            healthText.color = Color.red;
+        }
+        else
+        {
+            healthText.color = Color.white;
+        }
     }
 
     void Death()

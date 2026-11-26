@@ -8,6 +8,8 @@ public class EnemyHealth : MonoBehaviour
     public int maxHealth = 100;
     public int health;
 
+    public System.Action<int> OnHealthChanged;
+
     [Header("UI")]
     public Slider healthSlider;
 
@@ -55,6 +57,8 @@ public class EnemyHealth : MonoBehaviour
         {
             healthSlider.value = health;
         }
+
+        OnHealthChanged?.Invoke(health);
 
         ShowDamageText(damage);
 
