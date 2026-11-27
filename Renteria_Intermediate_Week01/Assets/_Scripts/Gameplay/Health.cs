@@ -16,12 +16,14 @@ public class Health : MonoBehaviour
     public int maxHealth = 100;
     public int currentHealth;
 
+    public int CurrentHealth => currentHealth;
+
     [Header("Damage")]
     [SerializeField]
     private PlayerMeshFlash playerMeshFlash;
     [SerializeField] private PlayerDamageEffects damageEffects;
 
-    void Start()
+    void Awake()
     {
         currentHealth = maxHealth;
         healthSlider.maxValue = maxHealth;
@@ -59,6 +61,15 @@ public class Health : MonoBehaviour
         currentHealth += amount;
 
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+
+        UpdateHealthUI();
+
+        OnHealthChanged?.Invoke(currentHealth);
+    }
+
+    public void SetHealth(int value)
+    {
+        currentHealth = Mathf.Clamp(value, 0, maxHealth);
 
         UpdateHealthUI();
 
