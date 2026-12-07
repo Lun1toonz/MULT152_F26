@@ -6573,7 +6573,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5326273569852441147, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7122169209365875059, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
       propertyPath: m_Name
@@ -6619,6 +6619,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7455257406612966105, guid: 8cd64040db1c49d4681e3a6fd380415d, type: 3}
+      propertyPath: cameraManager
+      value: 
+      objectReference: {fileID: 2104926905}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
