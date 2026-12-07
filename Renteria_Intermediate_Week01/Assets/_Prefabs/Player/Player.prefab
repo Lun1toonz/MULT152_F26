@@ -157,6 +157,7 @@ GameObject:
   - component: {fileID: 4971903052462078397}
   - component: {fileID: 3287656501398064027}
   - component: {fileID: 7847700666899074396}
+  - component: {fileID: 7614412745872586738}
   m_Layer: 0
   m_Name: TP Camera
   m_TagString: Untagged
@@ -390,6 +391,14 @@ MonoBehaviour:
   normalOffset: {x: 0, y: 3, z: -6}
   focusOffset: {x: 1.25, y: 2.5, z: -3}
   targeting: {fileID: 8973940046607189229}
+--- !u!81 &7614412745872586738
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1171559846847443105}
+  m_Enabled: 1
 --- !u!1 &2601658724587966801
 GameObject:
   m_ObjectHideFlags: 0
@@ -727,6 +736,7 @@ GameObject:
   - component: {fileID: 410856056661967290}
   - component: {fileID: 7299355904118943937}
   - component: {fileID: 7721896860529098588}
+  - component: {fileID: 4460627413357600864}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -1042,7 +1052,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerThrow
   throwAction: {fileID: 445260954502479654, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
   playerGrab: {fileID: 7796078606562067164}
-  playerAnimatorController: {fileID: 0}
+  playerAnimatorController: {fileID: 4460627413357600864}
   throwForce: 20
 --- !u!114 &8973940046607189229
 MonoBehaviour:
@@ -1205,6 +1215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioFeedback
   health: {fileID: 220463380000521144}
+  enemyHealth: {fileID: 0}
   audioSource: {fileID: 410856056661967290}
   damageClip: {fileID: 8300000, guid: 48f133c9b7d2cec42abac55159b082e8, type: 3}
   deathClip: {fileID: 8300000, guid: 44625c2e39281254686945fb5dfe0934, type: 3}
@@ -1221,8 +1232,25 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMeshFlash
   targetRenderer: {fileID: 1901920133880253824}
-  flashColor: {r: 0.56700003, g: 0, b: 0, a: 1}
-  flashDuration: 1
+  flashColor: {r: 0.9333334, g: 0.2509804, b: 0.25490198, a: 1}
+  flashDuration: 0.25
+--- !u!114 &4460627413357600864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7122169209365875059}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c82f6e34658615b418f909b39c37c651, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimatorController
+  animator: {fileID: 5326273569852441147}
+  movement: {fileID: 7455257406612966105}
+  playerJump: {fileID: 5859169511760991823}
+  targeting: {fileID: 8973940046607189229}
+  maxMoveSpeed: 8
 --- !u!1 &8033039534075648855
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,7 +1377,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6a23e54aec634d14c8c1d0dedded5d7c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.98
+      value: -1
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 6a23e54aec634d14c8c1d0dedded5d7c, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1416,5 +1444,10 @@ SkinnedMeshRenderer:
 --- !u!4 &2236764280188213313 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 6a23e54aec634d14c8c1d0dedded5d7c, type: 3}
+  m_PrefabInstance: {fileID: 1765459700613906346}
+  m_PrefabAsset: {fileID: 0}
+--- !u!95 &5326273569852441147 stripped
+Animator:
+  m_CorrespondingSourceObject: {fileID: 5866666021909216657, guid: 6a23e54aec634d14c8c1d0dedded5d7c, type: 3}
   m_PrefabInstance: {fileID: 1765459700613906346}
   m_PrefabAsset: {fileID: 0}
