@@ -5,13 +5,13 @@ EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Scenes:
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Scenes/MainMenu.unity
     guid: 6e7724acec39f7441a5fbe3f78bd30fe
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Scenes/Level_01.unity
     guid: 5448393a4e29a6140838bf3de54ab231
-  - enabled: 1
+  - enabled: 0
     path: Assets/_Scenes/Level_02.unity
     guid: b2ca5602733fb074caf4050793838e78
   - enabled: 0
@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/_Scenes/M13_Save_Load.unity
     guid: b7d5543d33ee0a14fa1acb8ee1b7ae14
+  - enabled: 1
+    path: Assets/_Scenes/M19_Level_Final.unity
+    guid: f8bcfc7a8691b5a439e9ccc33f2e7942
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 8bbe644b2141ce6448e18605f389b448, type: 3}
